@@ -42,7 +42,7 @@ export default function App() {
 
 function TaskList({ tasks }: { tasks: Task[] }) {
   if (tasks.length === 0) return <p>No tasks yet</p>
-  return <ul>{tasks.map(task => <li key={task.id}>{task.title}</li>)}</ul>
+  return <ul role="list">{tasks.map(task => <li key={task.id}>{task.title}</li>)}</ul>
 }
 
 function TaskComposer({ disabled, onCreate }: {
