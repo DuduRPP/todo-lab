@@ -1,55 +1,32 @@
-<p align="center">
-  <img src="docs/assets/shamu-mascot.png" width="224" alt="Shamu, a smiling navy and cream orca with teal bubbles">
-</p>
+# Todo Lab
 
-<h1 align="center">Shamu</h1>
+A small React task list for capturing tasks in the browser.
 
-<p align="center">A GitHub template for teams building features with Orca and coding agents.</p>
+## Features
 
-<p align="center">
-  <a href="https://github.com/DuduRPP/shamu/actions/workflows/shamu-template-checks.yml"><img src="https://github.com/DuduRPP/shamu/actions/workflows/shamu-template-checks.yml/badge.svg?branch=main&amp;event=push" alt="Shamu template checks"></a>
-  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-086a6f" alt="MIT license"></a>
-</p>
+- Create a task with a title using the button or Enter.
+- Keep tasks in browser storage between visits, with newest tasks first.
+- See validation and retry when a title or browser storage needs attention.
 
-<p align="center">
-  <a href="https://github.com/DuduRPP/shamu/generate"><strong>Use this template</strong></a>
-  ·
-  <a href="docs/workflow.md">Read the workflow</a>
-</p>
+## Getting started
 
-## Quick start
-
-Install Git, Orca, and Codex. Select **Use this template** on GitHub, or create and clone a private project with an authenticated GitHub CLI. [Orca installation](https://orca.dev/docs/install) · [Codex in Orca](https://orca.dev/docs/agents/codex) · [GitHub CLI reference](https://cli.github.com/manual/gh_repo_create)
+Install Node.js 24 or later and npm, then run:
 
 ```sh
-gh repo create my-app --template DuduRPP/shamu --private --clone
-cd my-app
+cd client
+npm ci
+npm run dev
 ```
 
-1. Add your app’s install and verification commands to [`AGENTS.md`](AGENTS.md). Keep or set up CI for your app. [App and template CI](docs/ci.md)
-2. Open the checkout in Orca and start Codex Chat at the project root.
-3. Ask for your first feature.
+Open the local address printed by Vite.
 
-> Develop Create Task.
+## Checks
 
-For an existing project, bring in Shamu’s workflow files in a pull request and incorporate the relevant guidance into your existing `AGENTS.md`.
+From `client/`, run `npm test`, `npm run lint`, and `npm run build`.
 
-## How a feature moves
+## Architecture
 
-1. **Settle requirements.** The coordinator checks the repo, asks about decisions that affect the feature, records the answers, and opens or reuses GitHub issues.
-2. **Approve the design.** An agent prepares a Mermaid-first architecture proposal and a test specification in a separate Orca worktree. Approve both together in Orca before implementation starts. [Architecture template](templates/architecture.md) · [Test specification](templates/test-spec.md)
-3. **Implement and verify.** Workers start in the assigned package when the work is contained there. They work test-first and record verified commits. Codex handles coordination and review, and Antigravity is available for frontend implementation. [Worker launches](docs/orca.md#choose-the-workers-starting-folder) · [Model routing](AGENTS.md#model-routing)
-4. **Review on GitHub.** After independent review and required checks pass, Shamu updates the issue and marks the pull request ready. UI changes include one or two focused screenshots when available. You decide when to merge. [Maintainer handoff](docs/workflow.md#hand-off-for-maintainer-review)
-
-## Optional frontend skills
-
-Ask **“Install frontend skills in `client/`”** for a monorepo package or **“Install frontend skills in the project root”** for a flat app. The pack goes into the selected folder’s `.agents/skills/`. Start the worker in that package and name the skill you want it to use. [Frontend pack install guide](docs/install-frontend-skills.md)
-
-## Reference
-
-- [Feature progress](docs/progress.md) covers commits, issue updates, and GitHub Projects.
-- [Orca coordination](docs/orca.md) covers worktrees, approval prompts, and supervised workers.
-- [README maintenance](.agents/skills/readme-maintenance/SKILL.md) explains how to keep your project README in sync.
+React owns the task list and form state. The storage module validates and saves the list in browser localStorage. [Create Task design](docs/features/create-task/architecture.md) and [test specification](docs/features/create-task/test-spec.md) describe the approved behavior.
 
 ## License
 
