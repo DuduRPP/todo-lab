@@ -1,16 +1,35 @@
-# Todo Lab
+<p align="center">
+  <img src="docs/assets/todo-lab/icon.png" width="144" alt="Todo Lab cobalt checklist icon">
+</p>
 
-A small React task list for capturing tasks in the browser.
+<h1 align="center">Todo Lab</h1>
 
-## Features
+<p align="center">A simple task list that keeps your tasks in your browser.</p>
 
-- Create a task with a title using the button or Enter.
-- Keep tasks in browser storage between visits, with newest tasks first.
-- See validation and retry when a title or browser storage needs attention.
+<p align="center">
+  <a href="https://github.com/DuduRPP/todo-lab-client/actions/workflows/client-checks.yml"><img src="https://github.com/DuduRPP/todo-lab-client/actions/workflows/client-checks.yml/badge.svg" alt="Client checks"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-2449c4" alt="MIT license"></a>
+</p>
 
-## Getting started
+<p align="center">
+  <a href="#quick-start">Quick start</a> · <a href="#architecture">Architecture</a>
+</p>
 
-Install Node.js 24 or later and npm, then run:
+## Preview
+
+<img src="docs/assets/todo-lab/desktop.png" width="760" alt="Todo Lab on desktop with three sample tasks and the Add task button beside the title field">
+
+[See the mobile layout](docs/assets/todo-lab/mobile.png)
+
+## What you can do
+
+- Add a task with the button or Enter. New tasks appear first.
+- Pick up where you left off when you reopen the app in the same browser.
+- Correct invalid titles and retry failed saves without losing your draft.
+
+## Quick start
+
+Use Node.js 26 and npm, matching the client CI configuration.
 
 ```sh
 cd client
@@ -18,15 +37,11 @@ npm ci
 npm run dev
 ```
 
-Open the local address printed by Vite.
-
-## Checks
-
-From `client/`, run `npm test`, `npm run lint`, and `npm run build`.
+Open the local address Vite prints. From `client/`, run `npm test`, `npm run lint`, and `npm run build` to check your changes.
 
 ## Architecture
 
-React owns the task list and form state. The storage module validates and saves the list in browser localStorage. [Create Task design](docs/features/create-task/architecture.md) and [test specification](docs/features/create-task/test-spec.md) describe the approved behavior.
+The client uses React, TypeScript, and Vite. React manages the form and ordered list. The storage module validates the list and persists it to browser localStorage. Vitest and Testing Library cover the behavior. [Architecture](docs/features/create-task/architecture.md) · [Test specification](docs/features/create-task/test-spec.md)
 
 ## License
 
