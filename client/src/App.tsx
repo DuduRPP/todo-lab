@@ -67,7 +67,12 @@ function TaskComposer({ disabled, onCreate }: {
       return
     }
 
-    onCreate(title)
+    try {
+      onCreate(title)
+    } catch {
+      setFeedback("Couldn't save the task. Try again.")
+      return
+    }
     setDraft('')
     setFeedback('')
     input.current?.focus()
