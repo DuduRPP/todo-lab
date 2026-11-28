@@ -1,10 +1,10 @@
 # Feature workflow
 
-A request to build a feature starts this workflow under the [repository instructions](../AGENTS.md). Use one main coordinating session per project and keep it available for requirements and coordination. The feature’s design session coordinates its implementation and review.
+A request to design or build a feature starts this workflow under the [repository instructions](../AGENTS.md). Use one main coordinating session per project and keep it available for requirements and coordination. The feature’s design session coordinates its implementation and review.
 
 Inspect the checkout first. Find matching work in the project’s GitHub repository when reachable. Use existing issues, approvals, sessions, branches, and pull requests to resume at the first incomplete stage. If lookup is unavailable, start requirements locally. Verify the GitHub repository from the configured remotes before publishing.
 
-Follow [feature progress](progress.md) from issue creation through merge. For local work, keep the artifacts, approvals, and status in the feature worktree and use the same interactive gate for implementation. Draft-only and design-only requests stop at the requested artifact.
+Follow [feature progress](progress.md) from issue creation through merge. For local work, keep the artifacts, approvals, and status in the feature worktree and use the same interactive gate for implementation. An unqualified design request follows the same workflow and pauses at interactive approval. Resume from any existing draft and request approval once both documents and the requirements are settled. An explicit draft-only request stops at the artifact. For explicit design-only work, end after design review.
 
 ## Reuse feature context
 
