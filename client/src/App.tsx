@@ -1,5 +1,5 @@
-import { useState } from 'react'
-import { readTasks, type Task } from './taskStorage'
+import { useRef, useState, type FormEvent } from 'react'
+import { readTasks, titleLimit, writeTasks, type Task } from './taskStorage'
 
 function tryReadTasks() {
   try {
@@ -19,16 +19,16 @@ export default function App() {
     if (loaded !== null) setTasks(loaded)
   }
 
+  function createTask(title: string) {
+    const next = [{ id: crypto.randomUUID(), title }, ...(tasks ?? [])]
+    writeTasks(next)
+    setTasks(next)
+  }
+
   return (
     <main>
       <h1>My tasks</h1>
-      <form onSubmit={event => event.preventDefault()}>
-        <label htmlFor="task-title">Task title</label>
-        <div className="task-controls">
-          <input id="task-title" disabled={readFailed} />
-          <button disabled={readFailed}>Add task</button>
-        </div>
-      </form>
+      <TaskComposer disabled={readFailed} onCreate={createTask} />
       {readFailed && (
         <div>
           <p className="error" role="alert">Couldn't load your tasks.</p>
@@ -43,4 +43,52 @@ export default function App() {
 function TaskList({ tasks }: { tasks: Task[] }) {
   if (tasks.length === 0) return <p>No tasks yet</p>
   return <ul>{tasks.map(task => <li key={task.id}>{task.title}</li>)}</ul>
+}
+
+function TaskComposer({ disabled, onCreate }: {
+  disabled: boolean
+  onCreate: (title: string) => void
+}) {
+  const [draft, setDraft] = useState('')
+  const [feedback, setFeedback] = useState('')
+  const input = useRef<HTMLInputElement>(null)
+
+  function submit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault()
+    if (disabled) return
+
+    const title = draft.trim()
+    if (title.length === 0) {
+      setFeedback('Enter a task title.')
+      return
+    }
+    if (title.length > titleLimit) {
+      setFeedback('Use 120 characters or fewer.')
+      return
+    }
+
+    onCreate(title)
+    setDraft('')
+    setFeedback('')
+    input.current?.focus()
+  }
+
+  return (
+    <form onSubmit={submit}>
+      <label htmlFor="task-title">Task title</label>
+      <div className="task-controls">
+        <input
+          id="task-title"
+          ref={input}
+          value={draft}
+          disabled={disabled}
+          onChange={event => setDraft(event.target.value)}
+          aria-invalid={feedback ? true : undefined}
+          aria-describedby={feedback ? 'task-feedback' : undefined}
+        />
+        <button disabled={disabled}>Add task</button>
+      </div>
+      <div id="task-feedback" className="error" role={feedback ? "alert" : undefined}>{feedback}</div>
+    </form>
+  )
 }

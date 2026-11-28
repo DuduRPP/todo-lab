@@ -54,3 +54,59 @@ test.each(['malformed', 'invalid record', 'read exception'])('recovers from %s',
   expect(rows()).toEqual([newer.title, older.title])
   expect(add().disabled).toBe(false)
 })
+
+const saved = () => JSON.parse(localStorage.getItem(key) ?? '[]') as typeof older[]
+
+test.each(['click', 'Enter'])('adds one task using %s and resets focus', async method => {
+  seed()
+  const write = vi.spyOn(Storage.prototype, 'setItem')
+  const user = userEvent.setup()
+  render(<App />)
+  await user.type(field(), 'First')
+  if (method === 'click') await user.click(add())
+  else await user.keyboard('{Enter}')
+  expect(write).toHaveBeenCalledTimes(1)
+  expect(saved()).toEqual([{ id: expect.any(String), title: 'First' }, newer, older])
+  expect(rows()).toEqual(['First', newer.title, older.title])
+  expect(field().value).toBe('')
+  expect(document.activeElement).toBe(field())
+})
+
+test.each([
+  ['   ', 'Enter a task title.'],
+  [' ' + 'x'.repeat(121) + ' ', 'Use 120 characters or fewer.'],
+])('preserves the draft and storage for invalid input', async (title, error) => {
+  seed()
+  const value = localStorage.getItem(key)
+  const user = userEvent.setup()
+  render(<App />)
+  await user.type(field(), title)
+  await user.click(add())
+  const alert = screen.getByRole('alert')
+  expect(alert.textContent).toBe(error)
+  expect(field().getAttribute('aria-describedby')).toBe(alert.id)
+  expect(field().value).toBe(title)
+  expect(localStorage.getItem(key)).toBe(value)
+  expect(rows()).toEqual([newer.title, older.title])
+})
+
+test('trims and stores the maximum title length', async () => {
+  const user = userEvent.setup()
+  render(<App />)
+  const title = 'x'.repeat(120)
+  await user.type(field(), ' ' + title + ' {Enter}')
+  expect(saved().map(task => task.title)).toEqual([title])
+})
+
+test('stores duplicate titles with distinct IDs and restores them across mounts', async () => {
+  const user = userEvent.setup()
+  const view = render(<App />)
+  await user.type(field(), 'Same{Enter}Different{Enter}Same{Enter}')
+  const records = saved()
+  expect(new Set(records.map(task => task.id)).size).toBe(3)
+  expect(rows()).toEqual(['Same', 'Different', 'Same'])
+  view.unmount()
+  render(<App />)
+  expect(rows()).toEqual(['Same', 'Different', 'Same'])
+  expect(saved()).toEqual(records)
+})
