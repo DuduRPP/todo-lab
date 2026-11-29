@@ -75,6 +75,31 @@ li {
 
 li + li { border-top: 1px solid var(--line); }
 
+.task-completion {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  min-height: 2.75rem;
+  margin: 0;
+  font-weight: inherit;
+  cursor: pointer;
+}
+
+.task-completion input {
+  flex: none;
+  width: 1.125rem;
+  height: 1.125rem;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+
+.task-completion input:checked + span {
+  text-decoration: line-through;
+}
+
 main > p { margin: 1.5rem 0 0; }
 
 @media (max-width: 28rem) {

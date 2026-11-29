@@ -1,4 +1,4 @@
-import { useRef, useState, type FormEvent } from 'react'
+import { useId, useRef, useState, type FormEvent } from 'react'
 import { readTasks, titleLimit, writeTasks, type Task } from './taskStorage'
 
 function tryReadTasks() {
@@ -19,10 +19,18 @@ export default function App() {
     if (loaded !== null) setTasks(loaded)
   }
 
-  function createTask(title: string) {
-    const next = [{ id: crypto.randomUUID(), title }, ...(tasks ?? [])]
+  function saveTasks(next: Task[]) {
     writeTasks(next)
     setTasks(next)
+  }
+
+  function createTask(title: string) {
+    saveTasks([{ id: crypto.randomUUID(), title, completed: false }, ...(tasks ?? [])])
+  }
+
+  function updateCompletion(id: Task['id'], completed: boolean) {
+    if (tasks === null) return
+    saveTasks(tasks.map(task => task.id === id ? { ...task, completed } : task))
   }
 
   return (
@@ -35,14 +43,56 @@ export default function App() {
           <button onClick={retryLoading}>Retry loading</button>
         </div>
       )}
-      {tasks !== null && <TaskList tasks={tasks} />}
+      {tasks !== null && <TaskList tasks={tasks} onUpdateCompletion={updateCompletion} />}
     </main>
   )
 }
 
-function TaskList({ tasks }: { tasks: Task[] }) {
+type UpdateCompletion = (id: Task['id'], completed: boolean) => void
+
+function TaskList({ tasks, onUpdateCompletion }: {
+  tasks: Task[]
+  onUpdateCompletion: UpdateCompletion
+}) {
   if (tasks.length === 0) return <p>No tasks yet</p>
-  return <ul role="list">{tasks.map(task => <li key={task.id}>{task.title}</li>)}</ul>
+  return (
+    <ul role="list">
+      {tasks.map(task => <TaskRow key={task.id} task={task} onUpdateCompletion={onUpdateCompletion} />)}
+    </ul>
+  )
+}
+
+function TaskRow({ task, onUpdateCompletion }: {
+  task: Task
+  onUpdateCompletion: UpdateCompletion
+}) {
+  const [feedback, setFeedback] = useState('')
+  const feedbackId = useId()
+
+  function changeCompletion(completed: boolean) {
+    try {
+      onUpdateCompletion(task.id, completed)
+    } catch {
+      setFeedback(completed ? "Couldn't complete the task. Try again." : "Couldn't reopen the task. Try again.")
+      return
+    }
+    setFeedback('')
+  }
+
+  return (
+    <li>
+      <label className="task-completion">
+        <input
+          type="checkbox"
+          checked={task.completed}
+          onChange={event => changeCompletion(event.currentTarget.checked)}
+          aria-describedby={feedback ? feedbackId : undefined}
+        />
+        <span>{task.title}</span>
+      </label>
+      {feedback && <p id={feedbackId} className="error" role="alert">{feedback}</p>}
+    </li>
+  )
 }
 
 function TaskComposer({ disabled, onCreate }: {
