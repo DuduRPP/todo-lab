@@ -201,3 +201,102 @@ test('retains the raw draft and list when a write fails and saves once on retry'
   expect(field().value).toBe('')
   expect(document.activeElement).toBe(field())
 })
+
+const deleteActions = () => screen.getAllByRole('button', { name: /^Delete: / })
+const cancelDelete = () => screen.getByRole('button', { name: /^Cancel deletion of / })
+const confirmDelete = () => screen.getByRole('button', { name: /^Delete task: / })
+
+test('cancels a completed duplicate by button and Escape without writing', async () => {
+  const records = [...openSeed, { ...newer, id: 'duplicate', completed: true }]
+  localStorage.setItem(key, JSON.stringify(records))
+  const write = vi.spyOn(Storage.prototype, 'setItem')
+  const user = userEvent.setup()
+  render(<App />)
+  const target = deleteActions()[2]
+  expect(target.getAttribute('aria-label')).toBe('Delete: Newer task')
+
+  target.focus()
+  await user.keyboard('{Enter}')
+  expect(screen.getByText(/permanently delete/i)).toBeTruthy()
+  expect(cancelDelete().getAttribute('aria-label')).toBe('Cancel deletion of Newer task')
+  expect(confirmDelete().getAttribute('aria-label')).toBe('Delete task: Newer task')
+  expect(document.activeElement).toBe(cancelDelete())
+  await user.click(cancelDelete())
+  expect(document.activeElement).toBe(target)
+
+  await user.keyboard('{Enter}{Tab}{Escape}')
+  expect(document.activeElement).toBe(target)
+  expect(screen.queryByRole('button', { name: /^Delete task: / })).toBeNull()
+  expect(states()).toEqual([false, false, true])
+  expect(saved()).toEqual(records)
+  expect(write).not.toHaveBeenCalled()
+})
+
+test('deletes only confirmed IDs and restores focus as the list shrinks', async () => {
+  const completedDuplicate = { ...newer, id: 'duplicate', completed: true }
+  localStorage.setItem(key, JSON.stringify([openSeed[0], completedDuplicate, openSeed[1]]))
+  const write = vi.spyOn(Storage.prototype, 'setItem')
+  const user = userEvent.setup()
+  const view = render(<App />)
+
+  await user.click(deleteActions()[0])
+  await user.click(deleteActions()[1])
+  expect(write).not.toHaveBeenCalled()
+  await user.click(confirmDelete())
+  expect(saved()).toEqual(openSeed)
+  expect(rows()).toEqual([newer.title, older.title])
+  expect(document.activeElement).toBe(deleteActions()[1])
+  view.unmount()
+
+  const reloaded = render(<App />)
+  expect(rows()).toEqual([newer.title, older.title])
+  expect(states()).toEqual([false, false])
+  deleteActions()[1].focus()
+  await user.keyboard('{Enter}{Tab}{Enter}')
+  expect(saved()).toEqual([openSeed[0]])
+  expect(document.activeElement).toBe(deleteActions()[0])
+
+  await user.keyboard('{Enter}{Tab}{Enter}')
+  expect(document.activeElement).toBe(field())
+  expect(screen.getByText('No tasks yet')).toBeTruthy()
+  expect(saved()).toEqual([])
+  expect(write).toHaveBeenCalledTimes(3)
+  reloaded.unmount()
+  render(<App />)
+  expect(screen.getByText('No tasks yet')).toBeTruthy()
+})
+
+test.each(['retry', 'cancel'])('keeps an unsuccessful deletion available for %s', async action => {
+  const records = [openSeed[0], { ...older, completed: true }]
+  const original = JSON.stringify(records, null, 2)
+  localStorage.setItem(key, original)
+  const write = vi.spyOn(Storage.prototype, 'setItem').mockImplementationOnce(() => {
+    throw new DOMException('Storage full', 'QuotaExceededError')
+  })
+  const user = userEvent.setup()
+  const view = render(<App />)
+  await user.click(deleteActions()[1])
+  await user.click(confirmDelete())
+
+  const row = screen.getAllByRole('listitem')[1]
+  expect(within(row).getByRole('alert').textContent).toBe("Couldn't delete the task. Try again.")
+  expect(rows()).toEqual([newer.title, older.title])
+  expect(states()).toEqual([false, true])
+  expect(localStorage.getItem(key)).toBe(original)
+  expect(write).toHaveBeenCalledTimes(1)
+
+  if (action === 'retry') {
+    await user.click(confirmDelete())
+    expect(write).toHaveBeenCalledTimes(2)
+    expect(saved()).toEqual([openSeed[0]])
+  } else {
+    await user.click(cancelDelete())
+    expect(document.activeElement).toBe(deleteActions()[1])
+    expect(write).toHaveBeenCalledTimes(1)
+    expect(localStorage.getItem(key)).toBe(original)
+  }
+  expect(screen.queryByRole('alert')).toBeNull()
+  view.unmount()
+  render(<App />)
+  expect(rows()).toEqual(action === 'retry' ? [newer.title] : [newer.title, older.title])
+})
