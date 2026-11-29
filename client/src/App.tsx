@@ -66,9 +66,11 @@ function TaskList({ tasks, onUpdateCompletion, onDelete, titleInput }: {
 }) {
   const [pendingId, setPendingId] = useState<Task['id'] | null>(null)
   const deleteButtons = useRef(new Map<Task['id'], HTMLButtonElement>())
+  const dialogRef = useRef<HTMLDialogElement>(null)
 
   function confirmDeletion(id: Task['id'], index: number) {
     onDelete(id)
+    if (dialogRef.current?.open) dialogRef.current.close()
     setPendingId(null)
     const adjacent = tasks[index + 1] ?? tasks[index - 1]
     const focusTarget = adjacent ? deleteButtons.current.get(adjacent.id) : titleInput.current
@@ -84,8 +86,10 @@ function TaskList({ tasks, onUpdateCompletion, onDelete, titleInput }: {
       {pendingTask && (
         <DeleteConfirmation
           key={pendingTask.id}
+          dialogRef={dialogRef}
           title={pendingTask.title}
           onCancel={() => {
+            if (dialogRef.current?.open) dialogRef.current.close()
             setPendingId(null)
             deleteButtons.current.get(pendingTask.id)?.focus()
           }}
@@ -158,7 +162,8 @@ function TaskRow({
   )
 }
 
-function DeleteConfirmation({ title, onCancel, onConfirm }: {
+function DeleteConfirmation({ dialogRef, title, onCancel, onConfirm }: {
+  dialogRef: RefObject<HTMLDialogElement | null>
   title: string
   onCancel: () => void
   onConfirm: () => void
@@ -166,8 +171,8 @@ function DeleteConfirmation({ title, onCancel, onConfirm }: {
   const [failed, setFailed] = useState(false)
   const headingId = useId()
   const titleId = useId()
-  const dialogRef = useRef<HTMLDialogElement>(null)
   const cancelRef = useRef<HTMLButtonElement>(null)
+  const confirmRef = useRef<HTMLButtonElement>(null)
 
   useEffect(() => {
     const dialog = dialogRef.current
@@ -201,6 +206,14 @@ function DeleteConfirmation({ title, onCancel, onConfirm }: {
         if (event.key === 'Escape') {
           event.preventDefault()
           onCancel()
+        } else if (event.key === 'Tab') {
+          if (event.shiftKey && document.activeElement === cancelRef.current) {
+            event.preventDefault()
+            confirmRef.current?.focus()
+          } else if (!event.shiftKey && document.activeElement === confirmRef.current) {
+            event.preventDefault()
+            cancelRef.current?.focus()
+          }
         }
       }}
     >
@@ -210,7 +223,7 @@ function DeleteConfirmation({ title, onCancel, onConfirm }: {
         <button ref={cancelRef} type="button" className="cancel-delete" onClick={onCancel}>
           Cancel
         </button>
-        <button type="button" className="confirm-delete" onClick={confirm}>
+        <button ref={confirmRef} type="button" className="confirm-delete" onClick={confirm}>
           Delete permanently
         </button>
       </div>
