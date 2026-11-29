@@ -203,8 +203,22 @@ test('retains the raw draft and list when a write fails and saves once on retry'
 })
 
 const deleteActions = () => screen.getAllByRole('button', { name: /^Delete: / })
-const cancelDelete = () => screen.getByRole('button', { name: /^Cancel deletion of / })
-const confirmDelete = () => screen.getByRole('button', { name: /^Delete task: / })
+const deleteDialog = () => screen.getByRole('dialog', { name: 'Delete task?' })
+const cancelDelete = () => within(deleteDialog()).getByRole('button', { name: 'Cancel' })
+const confirmDelete = () => within(deleteDialog()).getByRole('button', { name: 'Delete permanently' })
+
+beforeEach(() => {
+  if (!HTMLDialogElement.prototype.showModal) {
+    HTMLDialogElement.prototype.showModal = function showModal() {
+      this.setAttribute('open', '')
+    }
+  }
+  if (!HTMLDialogElement.prototype.close) {
+    HTMLDialogElement.prototype.close = function close() {
+      this.removeAttribute('open')
+    }
+  }
+})
 
 test('cancels a completed duplicate by button and Escape without writing', async () => {
   const records = [...openSeed, { ...newer, id: 'duplicate', completed: true }]
@@ -215,18 +229,20 @@ test('cancels a completed duplicate by button and Escape without writing', async
   const target = deleteActions()[2]
   expect(target.getAttribute('aria-label')).toBe('Delete: Newer task')
 
+  expect(add().textContent).toBe('+')
+  expect(deleteActions().every(button => button.textContent === '×')).toBe(true)
+
   target.focus()
   await user.keyboard('{Enter}')
-  expect(screen.getByText(/permanently delete/i)).toBeTruthy()
-  expect(cancelDelete().getAttribute('aria-label')).toBe('Cancel deletion of Newer task')
-  expect(confirmDelete().getAttribute('aria-label')).toBe('Delete task: Newer task')
+  expect(deleteDialog()).toBeTruthy()
+  expect(within(deleteDialog()).getByText('Newer task')).toBeTruthy()
   expect(document.activeElement).toBe(cancelDelete())
   await user.click(cancelDelete())
   expect(document.activeElement).toBe(target)
 
   await user.keyboard('{Enter}{Tab}{Escape}')
   expect(document.activeElement).toBe(target)
-  expect(screen.queryByRole('button', { name: /^Delete task: / })).toBeNull()
+  expect(screen.queryByRole('dialog')).toBeNull()
   expect(states()).toEqual([false, false, true])
   expect(saved()).toEqual(records)
   expect(write).not.toHaveBeenCalled()
@@ -278,8 +294,7 @@ test.each(['retry', 'cancel'])('keeps an unsuccessful deletion available for %s'
   await user.click(deleteActions()[1])
   await user.click(confirmDelete())
 
-  const row = screen.getAllByRole('listitem')[1]
-  expect(within(row).getByRole('alert').textContent).toBe("Couldn't delete the task. Try again.")
+  expect(within(deleteDialog()).getByRole('alert').textContent).toBe("Couldn't delete. Try again.")
   expect(rows()).toEqual([newer.title, older.title])
   expect(states()).toEqual([false, true])
   expect(localStorage.getItem(key)).toBe(original)

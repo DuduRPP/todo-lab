@@ -1,8 +1,8 @@
 # Todo Lab
 
-Todo Lab is a personal task list that saves in your browser. Enter a title and press Enter or select **Add task**. Titles must contain 1 to 120 characters after trimming. Duplicate titles are allowed, and new tasks appear first.
+Todo Lab is a personal task list that saves in your browser. Enter a title and press Enter or select **+** (**Add task**). Titles must contain 1 to 120 characters after trimming. Duplicate titles are allowed, and new tasks appear first.
 
-Check a task to complete it or uncheck it to reopen it. Select **Delete** on any task, then **Delete task** to remove it permanently. Select **Cancel** or press Escape within the confirmation to keep it.
+Check a task to complete it or uncheck it to reopen it. Select **×** on any task, then **Delete permanently** in the dialog to remove it permanently. Select **Cancel** or press Escape to keep it.
 
 Each browser origin stores its own list and completion states in localStorage. Simultaneous edits across tabs are uncoordinated.
 
