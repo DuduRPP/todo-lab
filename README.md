@@ -41,6 +41,10 @@ npm run dev
 
 Open the local address Vite prints. From `client/`, run `npm test`, `npm run lint`, and `npm run build` to check your changes.
 
+## GitHub Pages
+
+Open [Todo Lab](https://dudurpp.github.io/todo-lab/). Pushes to `main` publish the client after lint, build, and tests pass. For a fork, set the Pages source to **GitHub Actions** under **Settings → Pages**.
+
 ## Architecture
 
 The client uses React, TypeScript, and Vite. React manages the form and ordered list. The storage module validates the list and persists it to browser localStorage. Vitest and Testing Library cover the behavior. [Architecture](docs/features/create-task/architecture.md) · [Test specification](docs/features/create-task/test-spec.md)
