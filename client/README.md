@@ -1,8 +1,10 @@
 # Todo Lab
 
-Todo Lab is a personal task list that saves in your browser. Enter a title and press Enter or select **Add task**. Titles must contain 1 to 120 characters after trimming. Duplicate titles are allowed, and new tasks appear first.
+Todo Lab is a personal task list that saves in your browser. Enter a title and press Enter or select **+** (**Add task**). Titles must contain 1 to 120 characters after trimming. Duplicate titles are allowed, and new tasks appear first.
 
-Each browser origin has its own list. Simultaneous edits across tabs are uncoordinated.
+Check a task to complete it or uncheck it to reopen it. Select **×** on any task, then **Delete permanently** in the dialog to remove it permanently. Select **Cancel** or press Escape to keep it.
+
+Each browser origin stores its own list and completion states in localStorage. Simultaneous edits across tabs are uncoordinated.
 
 ## Run locally
 
@@ -21,4 +23,4 @@ npm run build
 npm test
 ```
 
-The client uses React, TypeScript, and Vite. Vitest and React Testing Library cover storage and form behavior. See the [Create Task architecture](../docs/features/create-task/architecture.md).
+The client uses React, TypeScript, and Vite. Vitest and React Testing Library cover task actions and storage. See the [Create Task architecture](../docs/features/create-task/architecture.md) and [Complete and Delete Tasks architecture](../docs/features/complete-delete-tasks/architecture.md).

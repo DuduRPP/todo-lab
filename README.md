@@ -23,8 +23,10 @@
 
 ## What you can do
 
-- Add a task with the button or Enter. New tasks appear first.
-- Pick up where you left off when you reopen the app in the same browser.
+- Add a task with the + button or Enter. New tasks appear first.
+- Check a task to complete it or uncheck it to reopen it. Tasks stay in order.
+- Select × on any task, then confirm in the dialog to remove it permanently.
+- Tasks and their completion status are saved in the same browser.
 - Correct invalid titles and retry failed saves without losing your draft.
 
 ## Quick start
