@@ -1,26 +1,27 @@
-# Complete and delete tasks architecture r1
+# Complete and delete tasks architecture r2
 
-Requirements r1 in [issue #4](https://github.com/DuduRPP/todo-lab/issues/4). Review with [test specification r1](test-spec.md). Base commit `787d83d7c31675de99a1a97470293b0adeb0bbad`.
+Requirements r1 in [issue #4](https://github.com/DuduRPP/todo-lab/issues/4). Review with [test specification r2](test-spec.md). This revision incorporates maintainer feedback on the controls and confirmation in [PR #5](https://github.com/DuduRPP/todo-lab/pull/5) at `ccb8780`.
 
 ```mermaid
 flowchart LR
     Checkbox["Task checkbox"] -->|ID and checked state| App["App builds the next ordered list"]
-    Delete["Row Delete button"] --> Prompt["TaskList asks for confirmation by ID"]
+    Delete["Row × button"] --> Prompt["Modal confirms deletion by ID"]
     Prompt -->|Cancel| Row["Row stays visible"]
     Prompt -->|Confirm with ID| App
     App --> Storage["taskStorage writes the list to localStorage"]
     Storage -->|Success| List["App publishes the saved list"]
-    Storage -->|Failure| Retry["TaskList reports the error at the action and allows retry"]
+    Storage -->|Failure| Retry["The row or dialog announces the error and allows retry"]
 ```
 
 ## Ownership and behavior
 
 - `App` owns the ordered list. Update completion by ID in place. Remove only the confirmed ID. Use one synchronous list write, then publish the new React state when it succeeds. The existing composer uses the same save order and continues to prepend new open tasks.
-- `TaskList` renders a controlled native checkbox with the title as its accessible label. Checked state and a strike-through distinguish completed tasks. Keep the checkbox and Delete button available on every row. Give Delete and confirmation controls accessible names that identify their actions and task.
-- Show one inline confirmation in the selected row with a permanent-deletion message and explicit Cancel and Delete task buttons. Track the pending ID. Opening another confirmation replaces the previous one. Opening or cancelling a confirmation performs zero writes. Escape also cancels while focus is in the confirmation.
+- Use a compact square `+` submit button alongside the title field at desktop and narrow widths. Give it the accessible name “Add task” and preserve Enter submission. Use a quieter square `×` button at the end of each row with the accessible name “Delete” followed by the task title. Keep visible focus and 44 px touch targets for both icons.
+- `TaskList` renders a controlled native checkbox with the title as its accessible label. Checked state and a strike-through distinguish completed tasks. Keep both row controls available for open and completed tasks.
+- Show one centered native modal dialog above the list with the heading “Delete task?”, the selected task title, and “Cancel” and “Delete permanently” buttons. Associate the heading and task title with the dialog for assistive technology. Track the pending task by ID. Use the modal to keep focus inside and block interaction with the list while the dialog is open. Opening or cancelling performs zero writes. Escape cancels.
 - Focus Cancel when the confirmation opens. Return focus to the row's Delete button on cancellation. On successful deletion, focus the next row's Delete button, the previous row's button if the deleted row was last, or the composer field if the list is empty.
-- If storage throws, keep the displayed list and the last saved records intact. Announce an action-specific error at the row. Retry completion by using the checkbox again. Keep a failed deletion's confirmation open so the user can confirm again or cancel. Clear feedback for the failed action when it succeeds or the confirmation is dismissed.
-- Preserve the existing empty state and read retry. Use the current list styling as the starting point. Keep long titles, controls, confirmation, and errors readable in the same column at narrow widths.
+- If storage throws, keep the displayed list and the last saved records intact. Announce a completion error at the row and retry through the checkbox. For failed deletion, announce “Couldn't delete. Try again.” inside the dialog and keep both actions available. Clear feedback when the action succeeds or the dialog closes.
+- Keep long titles wrapped in the list and in the dialog. Constrain the dialog to the viewport, with scrolling if required, and keep its actions reachable at narrow widths.
 
 ## Application impact
 
@@ -30,7 +31,7 @@ flowchart LR
 
 ## Implementation order
 
-1. Add backward-compatible storage, completion and reopening, and write-failure recovery for the checkbox.
-2. Add confirmed deletion and its recovery, keyboard focus, list styling, and README updates.
+1. Update the composer and row buttons and move confirmation to the dialog. Carry forward the task storage, cancellation, focus, and retry contracts.
+2. Verify the new controls in the Orca browser and refresh the review screenshots.
 
 Follow the [test-first sequence](test-spec.md#test-first-sequence).
