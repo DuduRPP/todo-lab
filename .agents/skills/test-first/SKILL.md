@@ -16,6 +16,8 @@ Read the relevant glossary and ADRs. For Shamu feature work, check the recorded 
 - Implement the approved boundaries and follow local patterns. Split code when a responsibility has a distinct reason to change or needs its own verification. Keep state with its owner. Prefer local functions and components until a wider interface has a demonstrated purpose. For UI work, run the planned exploratory scenarios in the Orca browser or the coding agent's browser and record what you observed. Use the [CI guide](../../../docs/ci.md) for the project’s checks.
 - Follow the [commit convention](../../../docs/progress.md#commit-as-work-progresses) after each verified slice or review fix. Record the focused expected failure and passing result as each red–green step completes. Return a compact receipt with the commit SHA, criteria, checks, and pending evidence. Surface a specific choice if approved behavior or the test boundary needs a material change.
 
+Before committing a code slice, apply [Deslop](../deslop/SKILL.md) to the slice diff. Preserve required validation, error handling, and public behavior. Re-run affected tests after cleanup.
+
 ## Bundled upstream references
 
 - The TDD skill and the test and mock guides are from Matt Pocock's skills v1.3.2. [Pinned source](https://github.com/mattpocock/skills/tree/d1478fcb140db0b93c0c8df17bcfd311844749d0/skills/engineering/tdd) · [License](references/pocock/LICENSE)
