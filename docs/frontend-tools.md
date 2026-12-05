@@ -14,6 +14,8 @@ Use a documentation MCP such as Context7 for Tailwind CSS. Query `tailwindcss` f
 
 Configure the shadcn MCP server using the client-specific instructions. For a supported initializer, use `npx shadcn@latest mcp init --client <client>` with the actual client name. For Codex and Antigravity, register a stdio server with command `npx` and arguments `-y shadcn@latest mcp` using the client's MCP configuration. Run registry work in the verified frontend package so the CLI reads its `components.json`. If the MCP started in the worktree root and cannot see that package config, use the shadcn CLI from the package.
 
+For Magic UI-specific discovery, use the [dedicated Magic UI MCP server](https://github.com/magicuidesign/mcp). Register a stdio server with command `npx` and arguments `-y @magicuidesign/mcp@latest`. It can search components and return details and install instructions. Use shadcn to add the selected component from the frontend package. If the dedicated server is unavailable, look up the component through the shadcn MCP registry.
+
 For an approved Magic UI integration, add `"@magicui": "https://magicui.design/r/{name}.json"` to the existing `registries` in that package's `components.json`. This lets shadcn MCP query Magic UI without a second registry server. [shadcn MCP setup](https://ui.shadcn.com/docs/mcp) · [Magic UI registry](https://magicui.design/docs/mcp)
 
 ## Paper
