@@ -69,7 +69,7 @@ Choose the narrowest existing package or service root that owns the worker’s a
 
 Record the repo-relative folder in the brief alongside the allowed edit paths. Resolve it in the feature worktree on the execution host. Check that it exists under that checkout and that `git -C <folder> rev-parse --show-toplevel` resolves to the same feature worktree. Use the package’s own commands and instructions. Have the worker verify its startup directory and Git root before editing. Include the directory in its completion receipt and report a placement mismatch before doing work.
 
-Codex and Antigravity discover `.agents/skills/` and applicable `AGENTS.md` files in the package and its ancestors up to the repo root. A sibling package’s skills stay outside automatic discovery. Ensure any selected package skills are present in this feature checkout before launch. [Codex skill discovery](https://learn.chatgpt.com/docs/build-skills#where-codex-loads-local-skills) · [Antigravity discovery](https://antigravity.google/docs/customization-discovery#workspace-folders-and-parent-directories)
+Codex and Antigravity discover `.agents/skills/` and applicable `AGENTS.md` files in the package and its ancestors up to the repo root. A sibling package’s skills stay outside automatic discovery. Verify selected package skills in the checkout and user-scope skills on the worker's host before launch. [Codex skill discovery](https://learn.chatgpt.com/docs/build-skills#where-codex-loads-local-skills) · [Antigravity discovery](https://antigravity.google/docs/customization-discovery#workspace-folders-and-parent-directories)
 
 ### Launch the supervised worker
 
