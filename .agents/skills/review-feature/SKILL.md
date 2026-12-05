@@ -5,7 +5,7 @@ description: Independently review a Shamu feature diff against approved requirem
 
 # Review a feature
 
-Work from fresh context. Use the pinned base and head, the originating issue or local spec, both approved documents, project guidance, and verification results. For the first review, inspect the diff against the merge base. For a fix, start with the pinned prior reviewed head, verified evidence, open findings, and delta. Widen the review if the delta changes other behavior or invalidates prior evidence. Attest the exact current head in either case. Keep the review read-only and flag missing evidence.
+Work from fresh context. Use the pinned base and head, the originating issue or local spec, both approved documents when required or the scoped brief for routine work, project guidance, and verification results. For the first review, inspect the diff against the merge base. For a fix, start with the pinned prior reviewed head, verified evidence, open findings, and delta. Widen the review if the delta changes other behavior or invalidates prior evidence. Attest the exact current head in either case. Keep the review read-only and flag missing evidence.
 
 Use the Spec and Standards checks in [Pocock’s code-review skill](references/pocock/code-review.md). Apply both in this independent worker. The feature coordinator supplies the comparison and issue, and receives the review result.
 
