@@ -12,6 +12,8 @@ description: Design a settled feature in its Orca worktree. Write separate archi
 
 ## Write the two documents
 
+Apply the [documentation scope](../../../docs/workflow.md#choose-the-documentation-scope) first. For routine work return a scoped brief with verification and skip the document and approval steps below. For detailed work write both plans under the assigned `docs/features/<slice-slug>/` folder.
+
 1. Use the [architecture template](../../../templates/architecture.md) or the project’s equivalent. Start with a [Mermaid diagram](references/diagrams.md) of the key flow or ownership. Use short bullets for responsibilities, contracts, constraints, and trade-offs. Show app-wide effects separately and update shared architecture when its contracts or boundaries change and you own those files.
 2. Design boundaries around behavior with distinct responsibilities or reasons to change. Keep UI composition, local interaction state, domain rules, and external access where they naturally belong. Reuse existing seams. Extract an interface when it makes useful behavior easier to change or verify. Consult [Pocock's design skill](../codebase-design/SKILL.md) when boundaries are hard to choose.
 3. Use the [test specification template](../../../templates/test-spec.md) or the project’s equivalent. Map every criterion to public behavior with explicit setup, action, and expected outcome. Include relevant boundaries, error and recovery cases, and the state that must stay intact. Name the public component or module and the test location that owns each scenario. Prefer fast unit and integration tests. Reserve automated end-to-end tests for critical journeys that need a real system boundary. For a UI, include exploratory browser flows and visual checks.

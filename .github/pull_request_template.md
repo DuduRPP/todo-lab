@@ -4,7 +4,7 @@
 
 ## Issue and decisions
 
-<!-- Link the issue, settled requirements, approved architecture and test specification, and interactive approval. -->
+<!-- Link the issue, settled requirements, and the scoped brief for routine work or the approved plans and interactive approval for detailed work. -->
 
 ## Verification
 

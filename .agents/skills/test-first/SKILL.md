@@ -5,7 +5,7 @@ description: Implement approved features or regression fixes in test-first slice
 
 # Test-first implementation
 
-Read the relevant glossary and ADRs. For Shamu feature work, check the recorded requirements, interactive approval of the current architecture and test specification, and the actual dependencies. Use the [readiness check](../../../docs/workflow.md#check-readiness-before-implementation) before making product changes. Stay within the assigned feature worktree and its edit scope.
+Read the relevant glossary and ADRs. For Shamu feature work, check the recorded requirements and dependencies. Use the scoped brief for routine work and verify interactive approval of both current plans for detailed work. Use the [readiness check](../../../docs/workflow.md#check-readiness-before-implementation) before making product changes. Stay within the assigned feature worktree and its edit scope.
 
 - Use [Matt Pocock's TDD skill](references/pocock/tdd.md) for the red–green loop and test the approved public interfaces. Use the [test examples](references/pocock/tests.md) for unfamiliar test surfaces and the [mocking guide](references/pocock/mocking.md) when replacing a collaborator.
 - Prefer unit tests for distinct rules and integration tests for behavior across interfaces. Use automated end-to-end tests for critical journeys where they cover a real browser, service, or deployment interaction that focused tests cannot prove. Test the expected behavior and failures from the approved specification.
