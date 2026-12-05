@@ -17,4 +17,6 @@ Report each blocking finding with the file and line, the affected requirement or
 
 Send the findings back to the feature coordinator with the Orca worker receipt. The coordinator routes corrections to the implementer and requests a fresh review for the new head.
 
+Apply the [Thermo-Nuclear code quality rubric](../thermo-nuclear-code-quality-review/SKILL.md) to changed code alongside the existing correctness and test review. Keep the review read-only. Report concrete regressions and actionable simplifications within the slice.
+
 [Pinned review guide](https://github.com/mattpocock/skills/blob/d1478fcb140db0b93c0c8df17bcfd311844749d0/skills/engineering/code-review/SKILL.md) · [License](references/pocock/LICENSE)

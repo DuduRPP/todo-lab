@@ -13,6 +13,8 @@ When the user asks to install frontend skills, follow the [pack install guide](d
 
 ## Working agreements
 
+- For code changes, use the local [Deslop skill](.agents/skills/deslop/SKILL.md) during implementation and the [Thermo-Nuclear review skill](.agents/skills/thermo-nuclear-code-quality-review/SKILL.md) during independent review. For a planned frontend JavaScript or TypeScript lint migration, use [Cloudflare's Oxlint migration skill](.agents/skills/migrate-oxlint-config/SKILL.md).
+
 - Preserve existing changes. Keep each worktree within its assigned scope and check active work for shared dependencies or conflicting edits before implementation.
 - Make routine, reversible decisions within the settled scope and continue to the next workflow checkpoint. Use the [human input rules](docs/workflow.md#when-to-ask-the-user) for decisions reserved for the user and blockers that require their action.
 - Commit verified slices as work progresses. Use [Conventional Commits and feature progress](docs/progress.md) to keep the branch, issues, and linked Project current.
