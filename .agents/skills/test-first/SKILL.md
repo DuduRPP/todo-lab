@@ -18,6 +18,8 @@ Read the relevant glossary and ADRs. For Shamu feature work, check the recorded 
 
 Before committing a code slice, apply [Deslop](../deslop/SKILL.md) to the slice diff. Preserve required validation, error handling, and public behavior. Re-run affected tests after cleanup.
 
+For a new screen or material redesign, verify [Paper approval](../../../docs/frontend-workflow.md#prototype-in-paper) and read the approved artboards or review evidence before changing app code.
+
 ## Bundled upstream references
 
 - The TDD skill and the test and mock guides are from Matt Pocock's skills v1.3.2. [Pinned source](https://github.com/mattpocock/skills/tree/d1478fcb140db0b93c0c8df17bcfd311844749d0/skills/engineering/tdd) · [License](references/pocock/LICENSE)

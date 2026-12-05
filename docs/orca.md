@@ -24,7 +24,7 @@ Start the interview in Orca's Codex Chat UI. Use the question tool exposed in th
 
 ## Launch design in a worktree
 
-Use the [documentation scope](workflow.md#choose-the-documentation-scope) to choose a design worker for detailed work or send the recorded routine brief directly to an implementation worker in its own worktree. Give both workers the shared summaries and only their assigned artifact paths.
+Use the [documentation scope](workflow.md#choose-the-documentation-scope) to choose a design worker for detailed work or a slice that requires a Paper prototype. Send other routine briefs directly to an implementation worker in its own worktree. Give both workers the shared summaries and only their assigned artifact paths.
 
 Load `orca skills get orca-cli` with the executable for this host once per active session and reuse the version-matched guide. For commands that carry message bodies on Windows, use the native `orca.exe` if the wrapper directs you to it. Verify the repo and choose a committed base containing the project and its workflow files. Use the project’s integration branch unless the feature has an agreed prerequisite or base. Include exact decisions in the brief if the feature session cannot read them from the shared records.
 

@@ -18,3 +18,5 @@ Codex and Antigravity discover skills from the session's working folder and its 
 Install [Impeccable](https://github.com/pbakaus/impeccable) and [UI/UX Pro Max](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill#global-install-available-for-all-projects) at user scope on each machine that runs frontend agents. Follow upstream setup for your agent and confirm both skills appear in a new session. If either skill is missing, share the relevant install link and continue with the available design and browser checks.
 
 If you previously installed the full pack, remove its project copies of these two skills after verifying the user-scope installs.
+
+See [frontend MCP setup](frontend-tools.md) for Inspo, Tailwind documentation, shadcn, and Paper.
