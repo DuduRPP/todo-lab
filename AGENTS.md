@@ -13,6 +13,8 @@
 
 When the user asks to install frontend skills, follow the [pack install guide](docs/install-frontend-skills.md) for the requested folder and checkout. Install on request and use the frontend pack skills the user selects for the task.
 
+For a new screen or material redesign, use the [reference, design system, and Paper workflow](docs/frontend-workflow.md) before implementation.
+
 ## Working agreements
 
 - For code changes, use the local [Deslop skill](.agents/skills/deslop/SKILL.md) during implementation and the [Thermo-Nuclear review skill](.agents/skills/thermo-nuclear-code-quality-review/SKILL.md) during independent review. For a planned frontend JavaScript or TypeScript lint migration, use [Cloudflare's Oxlint migration skill](.agents/skills/migrate-oxlint-config/SKILL.md).
